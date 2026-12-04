@@ -1,0 +1,11 @@
+# Quick local run WITHOUT Kubernetes: app + Prometheus
+services:
+  app:
+    build: ./app
+    ports: ["3000:3000"]
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    volumes:
+      - ./monitoring/local/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports: ["9090:9090"]
+    depends_on: [app]
